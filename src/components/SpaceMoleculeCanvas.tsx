@@ -10,210 +10,200 @@ interface Particle {
   glowColor: string;
   pulseSpeed: number;
   pulseFactor: number;
-  type: 'molecule' | 'star' | 'dust';
+  type: 'molecule' | 'star' | 'dust' | 'comet';
 }
 
-interface MoleculeBond {
-  p1Idx: number;
-  p2Idx: number;
-  length: number;
-}
+const COLORS = [
+  { fill: '#10B981', glow: 'rgba(16, 185, 129, 0.7)' },
+  { fill: '#06B6D4', glow: 'rgba(6, 182, 212, 0.7)' },
+  { fill: '#8B5CF6', glow: 'rgba(139, 92, 246, 0.7)' },
+  { fill: '#EC4899', glow: 'rgba(236, 72, 153, 0.7)' },
+  { fill: '#F59E0B', glow: 'rgba(245, 158, 11, 0.7)' },
+  { fill: '#3B82F6', glow: 'rgba(59, 130, 246, 0.7)' },
+];
 
 export const SpaceMoleculeCanvas: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return;
 
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    let animationFrameId = 0;
+    let width = 0;
+    let height = 0;
+    let time = 0;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    let animationFrameId: number;
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
-
-    const handleResize = () => {
-      if (!canvas) return;
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
+    const resizeCanvas = () => {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
-    window.addEventListener('resize', handleResize);
+    resizeCanvas();
 
-    // Color Palette for Multi-Spectrum Space Molecules
-    const colors = [
-      { fill: '#10B981', glow: 'rgba(16, 185, 129, 0.6)' }, // Emerald
-      { fill: '#06B6D4', glow: 'rgba(6, 182, 212, 0.6)' },  // Cyan
-      { fill: '#8B5CF6', glow: 'rgba(139, 92, 246, 0.6)' }, // Purple
-      { fill: '#EC4899', glow: 'rgba(236, 72, 153, 0.6)' }, // Pink
-      { fill: '#F59E0B', glow: 'rgba(245, 158, 11, 0.6)' }, // Amber
-      { fill: '#3B82F6', glow: 'rgba(59, 130, 246, 0.6)' }, // Blue
-    ];
+    const particleCount = Math.min(125, Math.max(32, Math.floor((width * height) / 9000)));
+    const particles: Particle[] = Array.from({ length: particleCount }, () => {
+      const color = COLORS[Math.floor(Math.random() * COLORS.length)];
+      const typeRoll = Math.random();
+      const type: Particle['type'] = typeRoll > 0.48 ? 'molecule' : typeRoll > 0.2 ? 'star' : typeRoll > 0.04 ? 'dust' : 'comet';
+      const isComet = type === 'comet';
 
-    // Spawn Particles & Molecule Nodes
-    const particleCount = Math.min(Math.floor((width * height) / 12000), 75);
-    const particles: Particle[] = [];
-
-    for (let i = 0; i < particleCount; i++) {
-      const colorObj = colors[Math.floor(Math.random() * colors.length)];
-      const typeRand = Math.random();
-      const type = typeRand > 0.4 ? 'molecule' : typeRand > 0.15 ? 'star' : 'dust';
-
-      particles.push({
+      return {
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.4,
-        vy: (Math.random() - 0.5) * 0.4,
-        radius: type === 'molecule' ? Math.random() * 3.5 + 2 : type === 'star' ? Math.random() * 2 + 1 : Math.random() * 1.2 + 0.5,
-        color: colorObj.fill,
-        glowColor: colorObj.glow,
-        pulseSpeed: Math.random() * 0.03 + 0.01,
+        vx: isComet ? 1.1 + Math.random() * 1.4 : (Math.random() - 0.5) * 0.42,
+        vy: isComet ? (Math.random() - 0.5) * 0.45 : (Math.random() - 0.5) * 0.42,
+        radius: type === 'molecule' ? Math.random() * 3 + 2 : type === 'star' ? Math.random() * 1.8 + 0.7 : type === 'comet' ? 1.5 + Math.random() : Math.random() * 1.2 + 0.4,
+        color: color.fill,
+        glowColor: color.glow,
+        pulseSpeed: Math.random() * 0.035 + 0.012,
         pulseFactor: Math.random() * Math.PI * 2,
         type,
-      });
-    }
-
-    // Pre-calculate molecule clusters / bonds
-    const bonds: MoleculeBond[] = [];
-    for (let i = 0; i < particles.length; i++) {
-      if (particles[i].type !== 'molecule') continue;
-      for (let j = i + 1; j < particles.length; j++) {
-        if (particles[j].type !== 'molecule') continue;
-        const dx = particles[i].x - particles[j].x;
-        const dy = particles[i].y - particles[j].y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < 130 && Math.random() > 0.5) {
-          bonds.push({ p1Idx: i, p2Idx: j, length: dist });
-        }
-      }
-    }
-
-    let time = 0;
+      };
+    });
 
     const render = () => {
       time += 0.015;
       ctx.clearRect(0, 0, width, height);
 
-      // Deep Space Galactic Gradient Background
-      const bgGrad = ctx.createRadialGradient(
-        width / 2, height / 2, 10,
-        width / 2, height / 2, Math.max(width, height)
-      );
-      bgGrad.addColorStop(0, '#0C0E17');
-      bgGrad.addColorStop(0.5, '#080A12');
-      bgGrad.addColorStop(1, '#040508');
-      ctx.fillStyle = bgGrad;
-      ctx.fillRect(0, 0, width, height);
+      // Move particles first so the network follows their live positions.
+      particles.forEach((particle) => {
+        if (!prefersReducedMotion) {
+          particle.x += particle.vx;
+          particle.y += particle.vy;
+          particle.pulseFactor += particle.pulseSpeed;
+        }
 
-      // Draw Molecular Bonds (Connected lines with glowing gradient)
-      for (let i = 0; i < particles.length; i++) {
-        if (particles[i].type !== 'molecule') continue;
-
-        for (let j = i + 1; j < particles.length; j++) {
-          if (particles[j].type !== 'molecule') continue;
-
-          const p1 = particles[i];
-          const p2 = particles[j];
-          const dx = p1.x - p2.x;
-          const dy = p1.y - p2.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-
-          const maxDist = 140;
-          if (dist < maxDist) {
-            const alpha = (1 - dist / maxDist) * 0.35;
-            
-            // Multi-color molecular bond line
-            const grad = ctx.createLinearGradient(p1.x, p1.y, p2.x, p2.y);
-            grad.addColorStop(0, p1.color);
-            grad.addColorStop(1, p2.color);
-
-            ctx.beginPath();
-            ctx.moveTo(p1.x, p1.y);
-            ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = grad;
-            ctx.globalAlpha = alpha;
-            ctx.lineWidth = 1.2;
-            ctx.stroke();
-            ctx.globalAlpha = 1.0;
+        if (particle.type === 'comet') {
+          if (particle.x > width + 60 || particle.y < -60 || particle.y > height + 60) {
+            particle.x = -30;
+            particle.y = Math.random() * height;
           }
+        } else {
+          if (particle.x < -20) particle.x = width + 20;
+          if (particle.x > width + 20) particle.x = -20;
+          if (particle.y < -20) particle.y = height + 20;
+          if (particle.y > height + 20) particle.y = -20;
+        }
+      });
+
+      // Draw a shifting, softly glowing network between nearby molecule nodes.
+      for (let i = 0; i < particles.length; i++) {
+        const first = particles[i];
+        if (first.type !== 'molecule') continue;
+        for (let j = i + 1; j < particles.length; j++) {
+          const second = particles[j];
+          if (second.type !== 'molecule') continue;
+          const dx = first.x - second.x;
+          const dy = first.y - second.y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+          const maxDistance = 145;
+          if (distance >= maxDistance) continue;
+
+          const gradient = ctx.createLinearGradient(first.x, first.y, second.x, second.y);
+          gradient.addColorStop(0, first.color);
+          gradient.addColorStop(1, second.color);
+          ctx.beginPath();
+          ctx.moveTo(first.x, first.y);
+          ctx.lineTo(second.x, second.y);
+          ctx.strokeStyle = gradient;
+          ctx.globalAlpha = (1 - distance / maxDistance) * 0.3;
+          ctx.lineWidth = 1;
+          ctx.stroke();
         }
       }
+      ctx.globalAlpha = 1;
 
-      // Render Floating Space Particles & Molecules
-      particles.forEach((p, idx) => {
-        // Move particle
-        p.x += p.vx;
-        p.y += p.vy;
+      particles.forEach((particle, index) => {
+        const pulse = particle.radius + Math.sin(particle.pulseFactor) * 0.7;
 
-        // Wrap around screen boundaries smoothly
-        if (p.x < -20) p.x = width + 20;
-        if (p.x > width + 20) p.x = -20;
-        if (p.y < -20) p.y = height + 20;
-        if (p.y > height + 20) p.y = -20;
+        if (particle.type === 'comet') {
+          const tail = ctx.createLinearGradient(
+            particle.x - particle.vx * 14, particle.y - particle.vy * 14,
+            particle.x, particle.y,
+          );
+          tail.addColorStop(0, 'rgba(255,255,255,0)');
+          tail.addColorStop(1, particle.color);
+          ctx.beginPath();
+          ctx.moveTo(particle.x - particle.vx * 14, particle.y - particle.vy * 14);
+          ctx.lineTo(particle.x, particle.y);
+          ctx.strokeStyle = tail;
+          ctx.lineWidth = particle.radius * 1.5;
+          ctx.globalAlpha = 0.75;
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+          ctx.beginPath();
+          ctx.arc(particle.x, particle.y, particle.radius + 0.6, 0, Math.PI * 2);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.shadowColor = particle.glowColor;
+          ctx.shadowBlur = 12;
+          ctx.fill();
+          ctx.shadowBlur = 0;
+          return;
+        }
 
-        p.pulseFactor += p.pulseSpeed;
-        const currentRadius = p.radius + Math.sin(p.pulseFactor) * 0.8;
-
-        // Outer Glow for Molecules and Major Stars
-        if (p.type === 'molecule') {
+        if (particle.type === 'molecule') {
           ctx.save();
-          ctx.shadowColor = p.glowColor;
+          ctx.shadowColor = particle.glowColor;
           ctx.shadowBlur = 12;
 
-          // Draw Outer Orbit Ring for select molecules
-          if (idx % 3 === 0) {
+          if (index % 3 === 0) {
+            const orbitRadius = pulse * 3.2;
             ctx.beginPath();
-            ctx.arc(p.x, p.y, currentRadius * 3.2, 0, Math.PI * 2);
-            ctx.strokeStyle = p.color;
+            ctx.arc(particle.x, particle.y, orbitRadius, 0, Math.PI * 2);
+            ctx.strokeStyle = particle.color;
             ctx.globalAlpha = 0.25;
-            ctx.setLineDash([3, 3]);
-            ctx.lineWidth = 1;
+            ctx.setLineDash([3, 4]);
             ctx.stroke();
             ctx.setLineDash([]);
-            ctx.globalAlpha = 1.0;
+            ctx.globalAlpha = 1;
 
-            // Electron orbiting atom
-            const orbitAngle = time * 1.5 + idx;
-            const orbitX = p.x + Math.cos(orbitAngle) * currentRadius * 3.2;
-            const orbitY = p.y + Math.sin(orbitAngle) * currentRadius * 3.2;
-
+            const angle = time * 1.5 + index;
             ctx.beginPath();
-            ctx.arc(orbitX, orbitY, 1.5, 0, Math.PI * 2);
+            ctx.arc(particle.x + Math.cos(angle) * orbitRadius, particle.y + Math.sin(angle) * orbitRadius, 1.6, 0, Math.PI * 2);
             ctx.fillStyle = '#FFFFFF';
             ctx.fill();
           }
 
-          // Atom Nucleus / Molecule Node
           ctx.beginPath();
-          ctx.arc(p.x, p.y, Math.max(1, currentRadius), 0, Math.PI * 2);
-          ctx.fillStyle = p.color;
+          ctx.arc(particle.x, particle.y, Math.max(1, pulse), 0, Math.PI * 2);
+          ctx.fillStyle = particle.color;
           ctx.fill();
-
           ctx.restore();
-        } else if (p.type === 'star') {
-          // Twinkling Space Star
-          const starAlpha = 0.3 + Math.sin(p.pulseFactor * 2) * 0.4;
+        } else if (particle.type === 'star') {
           ctx.beginPath();
-          ctx.arc(p.x, p.y, Math.max(0.8, p.radius), 0, Math.PI * 2);
+          ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
           ctx.fillStyle = '#FFFFFF';
-          ctx.globalAlpha = Math.max(0.1, Math.min(1, starAlpha));
+          ctx.globalAlpha = Math.max(0.12, 0.45 + Math.sin(particle.pulseFactor * 2) * 0.4);
           ctx.fill();
-          ctx.globalAlpha = 1.0;
+          ctx.globalAlpha = 1;
         } else {
-          // Floating Space Dust
+          // Tiny dust motes softly brighten and fade as they drift.
           ctx.beginPath();
-          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-          ctx.fillStyle = p.color;
-          ctx.globalAlpha = 0.25;
+          ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+          ctx.fillStyle = particle.color;
+          ctx.globalAlpha = 0.18 + (Math.sin(particle.pulseFactor) + 1) * 0.12;
           ctx.fill();
-          ctx.globalAlpha = 1.0;
+          ctx.globalAlpha = 1;
         }
       });
 
-      animationFrameId = requestAnimationFrame(render);
+      if (!prefersReducedMotion) animationFrameId = requestAnimationFrame(render);
     };
 
+    const handleResize = () => {
+      resizeCanvas();
+    };
+
+    window.addEventListener('resize', handleResize);
     render();
 
     return () => {
@@ -225,6 +215,7 @@ export const SpaceMoleculeCanvas: React.FC = () => {
   return (
     <canvas
       ref={canvasRef}
+      aria-hidden="true"
       className="fixed inset-0 pointer-events-none z-0 opacity-80"
       style={{ background: 'transparent' }}
     />
