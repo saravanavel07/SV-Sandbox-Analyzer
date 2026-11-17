@@ -1,6 +1,6 @@
 # SV Sandbox Analyzer
 
-A modern AI experimentation workspace for benchmarking models, exploring quantization strategies, orchestrating multi-agent workflows, and generating executive reports from live sandbox performance data.
+A modern AI experimentation workspace for benchmarking models, exploring quantization strategies, orchestrating multi-agent workflows, and generating executive reports from sandbox performance.
 
 <p align="center">
   <img src="https://img.shields.io/badge/TypeScript-97.8%25-3178C6?style=for-the-badge&logo=typescript" alt="TypeScript" />
@@ -45,6 +45,19 @@ This project is designed as a polished, presentation-friendly AI ops interface t
 - Embedded assistant panel for optimization recommendations
 - One-click actions for quantization or caching adjustments
 - Context-aware prompts tailored to active workflow
+
+## Live Motion & Particle Effects
+
+The application includes a live animated background while you explore the dashboard. The effects are rendered in the app—not in this Markdown page—and include:
+
+- **Floating particles:** colorful molecular nodes, twinkling stars, and subtle space dust drift across the canvas and wrap around the screen edges.
+- **Connected molecule network:** nearby nodes are joined by softly glowing, multicolor bonds that change as the particles move.
+- **Orbiting electrons:** selected molecule nodes have dotted orbit rings and a small electron traveling around them.
+- **Pulsing and twinkling:** molecule nodes gently pulse while stars shimmer at different rates.
+- **Ambient light:** large, softly blurred color glows and a shifting spectrum gradient add depth behind the workspace.
+- **Interface motion:** a moving scanline, animated gradient borders, shimmer accents, and a scrolling telemetry ticker add more layers of motion.
+
+To see the live effects, run the app locally using the instructions below. The particle canvas is decorative and does not block clicks or other dashboard interactions.
 
 ## Tech Stack
 
@@ -162,7 +175,7 @@ This project is well suited for:
 
 ## Notes
 
-This repository is intentionally designed as a polished developer experience and visual demo, blending product UI with AI experimentation concepts. It is useful both as a launchpad for further engineering and as a showcase for AI orchestration workflows.
+This repository is intentionally designed as a polished developer experience and visual demo, blending product UI with AI experimentation concepts. It is useful as a launchpad for further experimentation, integration, and customization.
 
 ## License
 
