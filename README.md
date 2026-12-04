@@ -1,117 +1,87 @@
 # SV Sandbox Analyzer
 
-A modern AI experimentation workspace for benchmarking models, exploring quantization strategies, orchestrating multi-agent workflows, and generating executive reports from sandbox performance.
+<p align="center">
+  <img src="assets/readme-hero.svg" alt="SV Sandbox Analyzer — animated version of the original triangle brand mark with a live particle field" width="100%" />
+</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/TypeScript-97.8%25-3178C6?style=for-the-badge&logo=typescript" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react" alt="React 19" />
-  <img src="https://img.shields.io/badge/Vite-6-646CFF?style=for-the-badge&logo=vite" alt="Vite" />
-  <img src="https://img.shields.io/badge/Express-4-000000?style=for-the-badge&logo=express" alt="Express" />
+  <strong>An AI experimentation workspace for model benchmarking, quantization, and multi-agent workflows.</strong>
 </p>
+
+<p align="center">
+  <a href="https://www.typescriptlang.org/"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="TypeScript original logo" width="144" height="144" /></a>
+</p>
+
+<p align="center">
+  <strong>PRIMARY STACK</strong><br />
+  <img src="https://img.shields.io/badge/TypeScript-97.8%25-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 97.8 percent" />
+  <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React 19" />
+  <img src="https://img.shields.io/badge/Vite-6-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite 6" />
+  <img src="https://img.shields.io/badge/Express-4-000000?style=for-the-badge&logo=express&logoColor=white" alt="Express 4" />
+</p>
+
+> **About the live motion:** The animated hero artwork is an SVG preview, and the running app has its own live particle canvas and interface animations. GitHub may render SVG animation differently across browsers; the artwork still has a static fallback. To experience the app's full motion, run it locally using the steps below.
 
 ## Overview
 
-SV Sandbox Analyzer is a single-page, enterprise-inspired dashboard for evaluating AI workloads across hardware, model variants, quantization modes, and prompt optimization strategies. It combines:
-
-- live experiment tracking
-- notebook-style benchmark simulations
-- multi-agent orchestration views
-- analytics dashboards
-- markdown report generation
-- embedded AI assistant guidance
-
-This project is designed as a polished, presentation-friendly AI ops interface that shows how teams can experiment with inference performance and optimization decisions in a sandbox environment.
+SV Sandbox Analyzer is a single-page workspace for exploring AI workloads across hardware, model variants, quantization modes, and prompt optimization strategies. It brings experiment tracking, benchmark simulations, agent workflows, analytics, and report generation together in one dashboard.
 
 ## Highlights
 
-### Benchmarking and model analysis
-- Compare models and deployment configurations
-- Simulate throughput, latency, and VRAM efficiency
-- Review quantization trade-offs such as FP16, INT8, and INT4 AWQ
-- Track prompt caching benefits and operational cost impact
-
-### Multi-agent orchestration
-- Visualize a DAG-style workflow of specialized AI agents
-- Monitor agent behavior, fallback logic, and task routing
-- Coordinate experiments across research, synthesis, evaluation, and safety review
-
-### Interactive workspace
-- Dashboard-driven control plane for experiments
-- Notebook-style section for execution and documentation
-- Report generation with export-ready summaries
-- Real-time telemetry and animated UI presentation
-
-### AI assistant integration
-- Embedded assistant panel for optimization recommendations
-- One-click actions for quantization or caching adjustments
-- Context-aware prompts tailored to active workflow
+- **Model benchmarking:** Compare configurations and review simulated throughput, latency, VRAM efficiency, and cost.
+- **Quantization exploration:** Inspect trade-offs including FP16, INT8, and INT4 AWQ.
+- **Multi-agent orchestration:** Explore a DAG-style workflow for research, synthesis, evaluation, and safety review.
+- **Interactive workspace:** Use dashboard, notebook, analytics, and export-ready report views.
+- **AI assistant:** Get workflow-aware optimization guidance. Gemini-backed requests require an API key.
+- **Live visual effects:** The app includes drifting particles, connected molecular nodes, orbiting details, ambient color glows, and animated interface accents. The decorative canvas does not block dashboard interactions.
 
 ## Live Motion & Particle Effects
 
-The application includes a live animated background while you explore the dashboard. The effects are rendered in the app—not in this Markdown page—and include:
+The dashboard's live animation is implemented in the application, not by Markdown. When the app is running, its particle canvas and interface effects include:
 
-- **Floating particles:** colorful molecular nodes, twinkling stars, and subtle space dust drift across the canvas and wrap around the screen edges.
-- **Connected molecule network:** nearby nodes are joined by softly glowing, multicolor bonds that change as the particles move.
-- **Orbiting electrons:** selected molecule nodes have dotted orbit rings and a small electron traveling around them.
-- **Pulsing and twinkling:** molecule nodes gently pulse while stars shimmer at different rates.
-- **Ambient light:** large, softly blurred color glows and a shifting spectrum gradient add depth behind the workspace.
-- **Interface motion:** a moving scanline, animated gradient borders, shimmer accents, and a scrolling telemetry ticker add more layers of motion.
+- Floating molecular nodes, twinkling stars, and subtle space dust.
+- Softly glowing bonds between nearby moving nodes.
+- Orbit rings and small orbiting electron details.
+- Pulsing nodes, shifting ambient gradients, and blurred color glows.
+- Animated scanline, gradient borders, shimmer accents, and a scrolling telemetry ticker.
 
-To see the live effects, run the app locally using the instructions below. The particle canvas is decorative and does not block clicks or other dashboard interactions.
+The README hero uses the project's original triangle-shaped brand mark as its visual motif, with a lightweight animated particle field. If your Markdown viewer does not animate SVGs, use the local app for the complete live-motion experience.
 
 ## Tech Stack
 
-- React 19
-- TypeScript
-- Vite
-- Tailwind CSS
-- Recharts
+### Languages
+
+<p align="center">
+  <a href="https://www.typescriptlang.org/"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="TypeScript original logo" width="112" height="112" /></a>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://www.w3.org/Style/CSS/"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="CSS3 original logo" width="80" height="80" /></a>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://html.spec.whatwg.org/"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="HTML5 original logo" width="80" height="80" /></a>
+</p>
+
+<p align="center">
+  <strong>TypeScript 97.8%</strong> &nbsp; · &nbsp; CSS 2.0% &nbsp; · &nbsp; HTML 0.2%
+</p>
+
+### Application libraries and tools
+
+- React 19 and TypeScript
+- Vite 6 and Tailwind CSS 4
 - Express.js
+- Recharts
 - Google GenAI SDK
-- Lucide icons
-- Canvas confetti
+- Lucide React icons
+- Motion and Canvas Confetti
 
-## Project Structure
-
-```text
-.
-├── index.html
-├── metadata.json
-├── package.json
-├── server.ts
-├── tsconfig.json
-├── vite.config.ts
-├── bun.lock
-├── src/
-│   ├── App.tsx
-│   ├── index.css
-│   ├── main.tsx
-│   ├── types.ts
-│   ├── components/
-│   │   ├── Header.tsx
-│   │   ├── Sidebar.tsx
-│   │   ├── LiveTelemetryBar.tsx
-│   │   ├── SpaceMoleculeCanvas.tsx
-│   │   ├── AIAssistantDrawer.tsx
-│   │   └── tabs/
-│   │       ├── DashboardTab.tsx
-│   │       ├── NotebookTab.tsx
-│   │       ├── PipelineTab.tsx
-│   │       ├── AgentOrchestratorTab.tsx
-│   │       ├── AnalyticsTab.tsx
-│   │       └── ReportsTab.tsx
-│   └── data/
-├── README.md
-└── dist/ (generated after build)
-```
+See [TECH-STACK.md](TECH-STACK.md) for the language logo details.
 
 ## Getting Started
 
 ### Prerequisites
 
-- Node.js 18+
-- npm or bun
-- Optional: Google Gemini API key for assistant-enabled backend requests
+- Node.js 18 or newer
+- npm or Bun
+- Optional: a Google Gemini API key for assistant-enabled backend requests
 
 ### Install dependencies
 
@@ -125,29 +95,24 @@ Or with Bun:
 bun install
 ```
 
-### Start the app in development mode
+### Start in development mode
 
 ```bash
 npm run dev
 ```
 
-The app launches with the Express server and frontend via Vite.
+The Express server runs the app with Vite.
 
-### Production build
+### Build and run
 
 ```bash
 npm run build
-```
-
-Then start the built server:
-
-```bash
 npm start
 ```
 
 ## Environment Configuration
 
-Create a `.env` file in the project root if you want to enable live Gemini-backed AI responses:
+To enable Gemini-backed AI responses, add a `.env` file in the project root:
 
 ```env
 GEMINI_API_KEY=your_api_key_here
@@ -155,27 +120,43 @@ GEMINI_API_KEY=your_api_key_here
 
 ## Available Scripts
 
-```bash
-npm run dev        # start local development environment
-npm run build      # build the frontend and server bundle
-npm run start      # run production build
-npm run clean      # remove generated build artifacts
-npm run lint       # TypeScript validation
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development environment |
+| `npm run build` | Build the frontend and server bundle |
+| `npm start` | Run the production build |
+| `npm run clean` | Remove generated build artifacts |
+| `npm run lint` | Run TypeScript validation |
+
+## Project Structure
+
+```text
+.
+├── assets/
+│   └── readme-hero.svg
+├── index.html
+├── package.json
+├── server.ts
+├── TECH-STACK.md
+└── src/
+    ├── App.tsx
+    ├── index.css
+    ├── components/
+    │   ├── Header.tsx
+    │   ├── Sidebar.tsx
+    │   ├── LiveTelemetryBar.tsx
+    │   ├── SpaceMoleculeCanvas.tsx
+    │   └── tabs/
+    └── data/
 ```
 
 ## Use Cases
 
-This project is well suited for:
-
-- AI product demos
-- inference optimization workshops
+- AI product demonstrations
+- Inference optimization workshops
 - LLM hardware benchmarking previews
-- enterprise AI experimentation dashboards
-- internal model performance presentations
-
-## Notes
-
-This repository is intentionally designed as a polished developer experience and visual demo, blending product UI with AI experimentation concepts. It is useful as a launchpad for further experimentation, integration, and customization.
+- Enterprise AI experimentation dashboards
+- Model performance presentations
 
 ## License
 
